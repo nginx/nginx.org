@@ -10,7 +10,7 @@
 <module name="Модуль ngx_mail_auth_http_module"
         link="/ru/docs/mail/ngx_mail_auth_http_module.html"
         lang="ru"
-        rev="11">
+        rev="12">
 
 <section id="directives" name="Директивы">
 
@@ -179,6 +179,15 @@ Auth-Wait: 3
 <example>
 451 4.3.0 Temporary server problem, try again later
 </example>
+</para>
+
+<para>
+Для SMTP аутентификация на бэкенде
+при помощи команды <literal>AUTH</literal> может быть включена
+или выключена путём передачи значения “<literal>yes</literal>” или
+“<literal>no</literal>” в заголовке <header>Auth-SMTP</header>
+ответа (1.31.7), что переопределяет директиву
+<link doc="ngx_mail_proxy_module.xml" id="proxy_smtp_auth"/>.
 </para>
 
 <para>
