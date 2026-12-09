@@ -25,6 +25,48 @@ Patches are signed using one of the
 
 <security>
 
+<item name="Use-after-free when discarding request body"
+      advisory="https://my.f5.com/manage/s/article/K000163952"
+      cve="2026-137663"
+      good="1.31.11+, 1.30.9+"
+      vulnerable="0.8.21-1.31.10">
+</item>
+
+<item name="Segmentation fault in TLS 1.3 keepalive connections"
+      advisory="https://my.f5.com/manage/s/article/K000163953"
+      cve="2026-141128"
+      good="1.31.11+, 1.30.9+"
+      vulnerable="1.13.0-1.31.10">
+</item>
+
+<item name="Buffer overflow when using underscores_in_headers"
+      advisory="https://my.f5.com/manage/s/article/K000163955"
+      cve="2026-141132"
+      good="1.31.11+, 1.30.9+"
+      vulnerable="1.23.0-1.31.10">
+</item>
+
+<item name="Memory disclosure via $document_root"
+      advisory="https://my.f5.com/manage/s/article/K000163956"
+      cve="2026-141133"
+      good="1.31.11+, 1.30.9+"
+      vulnerable="0.7.44-1.31.10">
+</item>
+
+<item name="Use-after-free in HTTP/3 with OCSP"
+      advisory="https://my.f5.com/manage/s/article/K000163957"
+      cve="2026-141135"
+      good="1.31.11+, 1.30.9+"
+      vulnerable="1.25.0-1.31.10">
+</item>
+
+<item name="Buffer overflow in the ngx_http_mp4_module"
+      advisory="https://my.f5.com/manage/s/article/K000163958"
+      cve="2026-141138"
+      good="1.31.11+, 1.30.9+"
+      vulnerable="1.21.4-1.31.10">
+</item>
+
 <item name="Excessive CPU usage in TLS 1.3 with ssl_early_data"
       advisory="https://my.f5.com/manage/s/article/K000163947"
       cve="2026-132779"
