@@ -17,7 +17,7 @@
 The <literal>ngx_mgmt_module</literal> module enables
 NGINX Plus license verification and usage reporting.
 This is mandatory for each NGINX Plus instance since 1.27.2 (
-<link url="https://docs.nginx.com/nginx/releases/#r33">NGINX Plus R33</link>).
+<link url="https://docs.f5.com/nginx/releases/#r33">NGINX Plus R33</link>).
 </para>
 
 <para>
@@ -37,7 +37,7 @@ to F5 licensing endpoint
 <link id="ssl_verify">secure</link> connection.
 Optionally, in network-restricted environments
 reporting can be <link id="usage_report">configured</link> to
-<link url="https://docs.nginx.com/nginx-management-suite/about/">F5 NGINX
+<link url="https://docs.f5.com/nginx-instance-manager/">F5 NGINX
 Instance Manager</link> from which the report can be sent
 to F5 licensing endpoint.
 </para>
@@ -49,7 +49,7 @@ is not received by F5 licensing endpoint, nginx will stop processing traffic.
 
 <para>
 Automatic license renewal is supported since 1.29.0
-(<link url="https://docs.nginx.com/nginx/releases/#r35">NGINX Plus R35</link>)
+(<link url="https://docs.f5.com/nginx/releases/#r35">NGINX Plus R35</link>)
 for instances that report directly to the F5 licensing endpoint.
 On renewal, NGINX downloads the updated JWT from F5 licensing endpoint
 and applies it without
