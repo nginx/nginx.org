@@ -28,6 +28,28 @@
 <year href="2009.html" year="2009" />
 </years>
 
+<event date="2026-12-09">
+<para>
+<link doc="en/download.xml">nginx-1.30.9</link>
+stable and
+<link doc="en/download.xml">nginx-1.31.11</link>
+mainline versions have been released,
+with vulnerability fixes for
+<link doc="en/security_advisories.xml">use-after-free</link>
+when discarding request body (CVE-2026-137663),
+<link doc="en/security_advisories.xml">segmentation fault</link>
+in TLS 1.3 keepalive connections (CVE-2026-141128),
+<link doc="en/security_advisories.xml">buffer overflow</link>
+when using underscores_in_headers (CVE-2026-141132),
+<link doc="en/security_advisories.xml">memory disclosure</link>
+via $document_root (CVE-2026-141133),
+<link doc="en/security_advisories.xml">use-after-free</link>
+in HTTP/3 with OCSP (CVE-2026-141135), and
+<link doc="en/security_advisories.xml">buffer overflow</link>
+in the ngx_http_mp4_module (CVE-2026-141138).
+</para>
+</event>
+
 <event date="2026-11-23">
 <para>
 <link doc="en/download.xml">nginx-1.30.8</link>
