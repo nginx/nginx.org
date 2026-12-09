@@ -44,7 +44,7 @@ nginx -g "pid /var/run/nginx.pid; worker_processes `sysctl -n hw.ncpu`;"
 
 <listitem id="l">
 <literal>-l <value>unix:socket</value> | <value>port</value></literal>&mdash;enable
-<link url="https://docs.nginx.com/nginx/admin-guide/basic-functionality/runtime-control#control-api">nginx control REST API</link>
+<link url="https://docs.f5.com/nginx/admin-guide/basic-functionality/runtime-control#control-api">nginx control REST API</link>
 on a specified UNIX-domain socket or port (1.31.5).
 <para>
 <note>

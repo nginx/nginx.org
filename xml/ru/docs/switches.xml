@@ -44,7 +44,7 @@ nginx -g "pid /var/run/nginx.pid; worker_processes `sysctl -n hw.ncpu`;"
 
 <listitem id="l">
 <literal>-l <value>unix:socket</value> | <value>порт</value></literal>&mdash;включение
-<link url="https://docs.nginx.com/nginx/admin-guide/basic-functionality/runtime-control#control-api">REST API управления nginx</link>
+<link url="https://docs.f5.com/nginx/admin-guide/basic-functionality/runtime-control#control-api">REST API управления nginx</link>
 на указанном UNIX-сокете или порту (1.31.5).
 <para>
 <note>
