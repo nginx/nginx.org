@@ -9,7 +9,7 @@
 <module name="Модуль ngx_stream_js_module"
         link="/ru/docs/stream/ngx_stream_js_module.html"
         lang="ru"
-        rev="57">
+        rev="58">
 
 <section id="summary">
 
@@ -260,6 +260,41 @@ export default {bar, preread, req_line, header_inject, access};
 </directive>
 
 
+<directive name="js_fetch_conf_command">
+<syntax><value>имя</value> <value>значение</value></syntax>
+<default/>
+<context>stream</context>
+<context>server</context>
+<appeared-in>1.0.3</appeared-in>
+
+<para>
+Задаёт произвольные конфигурационные
+<link url="https://www.openssl.org/docs/man1.1.1/man3/SSL_CONF_cmd.html">команды</link>
+OpenSSL при установлении HTTPS-соединений
+при помощи <link doc="../njs/reference.xml" id="ngx_fetch">Fetch API</link>.
+<note>
+Директива поддерживается при использовании OpenSSL 1.0.2 и выше.
+</note>
+</para>
+
+<para>
+На одном уровне может быть указано
+несколько директив <literal>js_fetch_conf_command</literal>.
+Директивы наследуются с предыдущего уровня конфигурации при условии, что
+на данном уровне не описаны
+свои директивы <literal>js_fetch_conf_command</literal>.
+</para>
+
+<para>
+<note>
+Следует учитывать, что изменение настроек OpenSSL напрямую
+может привести к неожиданному поведению.
+</note>
+</para>
+
+</directive>
+
+
 <directive name="js_fetch_max_response_buffer_size">
 <syntax><value>размер</value></syntax>
 <default>1m</default>
@@ -281,7 +316,7 @@ export default {bar, preread, req_line, header_inject, access};
     [<literal>TLSv1.1</literal>]
     [<literal>TLSv1.2</literal>]
     [<literal>TLSv1.3</literal>]</syntax>
-<default>TLSv1 TLSv1.1 TLSv1.2</default>
+<default>TLSv1.2 TLSv1.3</default>
 <context>stream</context>
 <context>server</context>
 <appeared-in>0.7.0</appeared-in>
@@ -289,6 +324,14 @@ export default {bar, preread, req_line, header_inject, access};
 <para>
 Разрешает указанные протоколы для HTTPS-соединений
 при помощи <link doc="../njs/reference.xml" id="ngx_fetch">Fetch API</link>.
+</para>
+
+<para>
+<note>
+Параметры <literal>TLSv1.2</literal> и <literal>TLSv1.3</literal>
+используются по умолчанию начиная с
+<link doc="../njs/changes.xml" id="njs1.0.3">1.0.3</link>.
+</note>
 </para>
 
 </directive>
