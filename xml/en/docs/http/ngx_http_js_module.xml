@@ -9,7 +9,7 @@
 <module name="Module ngx_http_js_module"
         link="/en/docs/http/ngx_http_js_module.html"
         lang="en"
-        rev="64">
+        rev="65">
 
 <section id="summary">
 
@@ -440,6 +440,43 @@ The full list can be viewed using the
 </directive>
 
 
+<directive name="js_fetch_conf_command">
+<syntax><value>name</value> <value>value</value></syntax>
+<default/>
+<context>http</context>
+<context>server</context>
+<context>location</context>
+<appeared-in>1.0.3</appeared-in>
+
+<para>
+Sets arbitrary OpenSSL configuration
+<link url="https://www.openssl.org/docs/man1.1.1/man3/SSL_CONF_cmd.html">commands</link>
+when establishing HTTPS connections
+with <link doc="../njs/reference.xml" id="ngx_fetch">Fetch API</link>.
+<note>
+The directive is supported when using OpenSSL 1.0.2 or higher.
+</note>
+</para>
+
+<para>
+Several <literal>js_fetch_conf_command</literal> directives
+can be specified on the same level.
+These directives are inherited from the previous configuration level
+if and only if there are
+no <literal>js_fetch_conf_command</literal> directives
+defined on the current level.
+</para>
+
+<para>
+<note>
+Note that configuring OpenSSL directly
+might result in unexpected behavior.
+</note>
+</para>
+
+</directive>
+
+
 <directive name="js_fetch_max_response_buffer_size">
 <syntax><value>size</value></syntax>
 <default>1m</default>
@@ -462,7 +499,7 @@ with <link doc="../njs/reference.xml" id="ngx_fetch">Fetch API</link>.
     [<literal>TLSv1.1</literal>]
     [<literal>TLSv1.2</literal>]
     [<literal>TLSv1.3</literal>]</syntax>
-<default>TLSv1 TLSv1.1 TLSv1.2</default>
+<default>TLSv1.2 TLSv1.3</default>
 <context>http</context>
 <context>server</context>
 <context>location</context>
@@ -471,6 +508,14 @@ with <link doc="../njs/reference.xml" id="ngx_fetch">Fetch API</link>.
 <para>
 Enables the specified protocols for HTTPS requests
 with <link doc="../njs/reference.xml" id="ngx_fetch">Fetch API</link>.
+</para>
+
+<para>
+<note>
+The <literal>TLSv1.2</literal> and <literal>TLSv1.3</literal> parameters
+are used by default since
+<link doc="../njs/changes.xml" id="njs1.0.3">1.0.3</link>.
+</note>
 </para>
 
 </directive>
