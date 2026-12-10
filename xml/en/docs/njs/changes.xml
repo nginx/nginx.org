@@ -9,8 +9,446 @@
 <article name="Changes"
         link="/en/docs/njs/changes.html"
         lang="en"
-        rev="89"
+        rev="90"
         toc="no">
+
+<section id="njs1.0.3" name="Changes with njs 1.0.3">
+
+<para>
+Release Date:
+10 December 2026
+</para>
+
+<para>
+nginx modules:
+<list type="bullet">
+
+<listitem>
+<para>
+Feature:
+added
+<link doc="../http/ngx_http_js_module.xml" id="js_fetch_conf_command">
+js_fetch_conf_command</link>
+directive in HTTP and
+<link doc="../stream/ngx_stream_js_module.xml" id="js_fetch_conf_command">
+Stream</link>
+modules to set arbitrary OpenSSL configuration parameters for
+<link doc="reference.xml" id="ngx_fetch">ngx.fetch()</link>.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Change:
+the default value of the
+<link doc="../http/ngx_http_js_module.xml" id="js_fetch_protocols">
+js_fetch_protocols</link>
+directive is now <literal>TLSv1.2 TLSv1.3</literal>.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Change:
+<link doc="reference.xml" id="r_args">r.args</link>
+now returns an object with a <literal>null</literal> prototype
+and no longer stops parsing after 1000 arguments.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Change:
+<link doc="reference.xml" id="r_parent">r.parent</link>
+is now <literal>undefined</literal> in a subrequest handler, and
+<link doc="reference.xml" id="r_set_return_value">r.setReturnValue()</link>
+and
+<link doc="reference.xml" id="r_read_request_text">r.readRequest*()</link>
+throw <literal>TypeError</literal> when called on a subrequest reply.
+<link doc="reference.xml" id="ngx_fetch">ngx.fetch()</link>,
+<link doc="reference.xml" id="settimeout">setTimeout()</link>, and
+<literal>setImmediate()</literal> are now rejected during module initialization.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed validation of subrequest and internal redirect arguments in
+<link doc="reference.xml" id="r_subrequest">r.subrequest()</link>
+and
+<link doc="reference.xml" id="r_internal_redirect">r.internalRedirect()</link>.
+Arguments containing control characters or spaces are now rejected.
+Thanks to Basavaraj S m.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed stopping address failover after a response has started
+and skipping the proxy CONNECT tunnel when a variable-defined proxy
+evaluates to empty in
+<link doc="reference.xml" id="ngx_fetch">ngx.fetch()</link>.
+Thanks to Basavaraj S m.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed HTTPS proxy failover, SSL tunnel initialization after CONNECT,
+early error responses while sending a large request body,
+and keepalive connection reuse after incomplete responses in
+<link doc="reference.xml" id="ngx_fetch">ngx.fetch()</link>.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed
+<link doc="../http/ngx_http_js_module.xml" id="js_shared_dict_zone">
+shared dictionary</link>
+state file saving getting stuck across reloads, worker shutdown hangs,
+invalid JSON state output with expired or non-finite entries,
+number precision loss, expired entry handling in write operations,
+and 32-bit timer wraparound.
+Thanks to Jean-Christophe Chenailler.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed
+<link doc="engine.xml" id="quickjs_engine">QuickJS</link>
+lifetime and memory leak issues in
+<link doc="reference.xml" id="ngx_fetch">Fetch</link>,
+HTTP request, subrequest, and Stream session objects across reused contexts.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed use-after-free in Stream event handlers and exit hooks
+when a callback replaced or unregistered itself in the QuickJS engine,
+and fixed event state corruption after a rejected
+<link doc="reference.xml" id="s_on">s.on()</link>
+or
+<link doc="reference.xml" id="s_off">s.off()</link>
+call.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed asynchronous
+<link doc="reference.xml" id="s_send">s.send()</link>
+without a direction writing to a returned filter stack frame,
+and missing argument count checks in
+<link doc="reference.xml" id="s_send_upstream">s.sendUpstream()</link>
+and
+<link doc="reference.xml" id="s_send_downstream">s.sendDownstream()</link>
+in the QuickJS engine.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed
+<link doc="reference.xml" id="cleartimeout">clearTimeout()</link>
+corrupting the event tree when called from its own callback,
+removing unrelated pending events for non-timer IDs,
+or failing on unknown timer IDs.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed top-level <literal>await</literal> error and pending promise handling
+during module loading in the QuickJS engine.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed splitting of percent-encoded separators in
+<link doc="reference.xml" id="r_args">r.args</link>
+in the QuickJS engine.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed propagating callback exceptions in
+<link doc="reference.xml" id="headers_foreach">Headers.prototype.forEach()</link>
+in the QuickJS engine.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed availability of Ed25519, X25519, and AES-KW
+<link doc="reference.xml" id="builtin_crypto">WebCrypto</link>
+algorithms in nginx modules.
+</para>
+</listitem>
+
+</list>
+</para>
+
+<para>
+Core:
+<list type="bullet">
+
+<listitem>
+<para>
+Improvement:
+explicitly disabled network access in the
+<link doc="reference.xml" id="xml">XML</link>
+parser as defense in depth.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Change:
+library and host environment failures in nginx, OpenSSL, zlib, and libxml2
+are now reported as <literal>Error</literal> instead of
+<literal>InternalError</literal> in both engines.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Change:
+<link doc="reference.xml" id="querystring_parse">querystring.parse()</link>
+now returns an object with a <literal>null</literal> prototype
+and handles the <literal>maxKeys</literal> option as in Node.js.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Change:
+<link doc="reference.xml" id="njs_api_fs">fs</link>
+<literal>flag</literal> and <literal>mode</literal> options
+are now validated as in Node.js,
+and <literal>mode</literal> strings are parsed as octal numbers.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed local variable and argument references on 64-bit big-endian platforms
+in the njs engine.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed <literal>SubtleCrypto</literal> methods in the QuickJS engine
+and unsupported
+<link doc="reference.xml" id="crypto_subtle_generate_key">generateKey()</link>
+algorithms in the njs engine to always return a <literal>Promise</literal>.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed AES-CTR out-of-bounds write on empty input
+and rejected negative counter lengths in
+<link doc="reference.xml" id="builtin_crypto">WebCrypto</link>.
+Thanks to Basavaraj S m.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed parameter validation, error reporting, and memory leaks across
+<link doc="reference.xml" id="builtin_crypto">WebCrypto</link>
+operations, including ECDSA signature length mismatches,
+OpenSSL error queue cleanup, and use-after-free of
+<literal>BufferSource</literal> and ECDH key arguments in the QuickJS engine.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed draining and reporting the OpenSSL error queue on digest and HMAC
+failures in the
+<link doc="reference.xml" id="crypto">crypto</link>
+module.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed copy-on-write handling for shared <literal>ArrayBuffers</literal>
+in <literal>DataView</literal>,
+<link doc="reference.xml" id="textencoder_encodeinto">
+TextEncoder.prototype.encodeInto()</link>,
+and
+<link doc="reference.xml" id="crypto_get_random_values">
+crypto.getRandomValues()</link>
+in the njs engine.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed use-after-free when a buffer is detached during argument conversion in
+<link doc="reference.xml" id="buffer">Buffer</link>,
+<link doc="reference.xml" id="fs_readsync">fs.readSync()</link>,
+<link doc="reference.xml" id="fs_writesync_buf">fs.writeSync()</link>,
+<link doc="reference.xml" id="filehandle_read">FileHandle.read()</link>,
+<link doc="reference.xml" id="filehandle_write_buf">FileHandle.write()</link>,
+<link doc="reference.xml" id="textdecoder_decode">
+TextDecoder.prototype.decode()</link>,
+and
+<link doc="reference.xml" id="textencoder_encodeinto">
+TextEncoder.prototype.encodeInto()</link>,
+and in
+<link doc="reference.xml" id="buffer_concat">Buffer.concat()</link>
+in the QuickJS engine.
+Thanks to Basavaraj S m.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed clamping of length-tracking <literal>TypedArrays</literal>
+after backing <literal>ArrayBuffer</literal> resize in the QuickJS engine.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed infinite loops and stack overflows on cyclic objects and
+<literal>valueOf()</literal> leaks in
+<link doc="reference.xml" id="buffer_from_object">Buffer.from()</link>.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed symlink race in recursive <literal>fs.rmdir()</literal>,
+<link doc="reference.xml" id="fs_rmdirsync">fs.rmdirSync()</link>,
+and <literal>fs.promises.rmdir()</literal>.
+Thanks to Basavaraj S m.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed default file mode in <literal>fs.readFile()</literal>,
+directory entry <literal>Buffer</literal> ownership in
+<literal>fs.readdir()</literal> in the njs engine,
+and option handling in the QuickJS
+<link doc="reference.xml" id="njs_api_fs">fs</link>
+module.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed setting the inflate dictionary for wrapped streams in the
+<link doc="reference.xml" id="zlib">zlib</link>
+module and released temporary working buffers in the njs engine.
+Thanks to Basavaraj S m.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed omitted arguments and stream BOM handling in
+<link doc="reference.xml" id="textdecoder_decode">
+TextDecoder.prototype.decode()</link>.
+Thanks to Basavaraj S m.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed preserving comments when an excluding node is specified in
+<link doc="reference.xml" id="xml_c14n">XML canonicalization</link>
+and ignoring DTD attribute declarations in
+<link doc="reference.xml" id="node_removeattr">XMLNode.removeAttribute()</link>.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed UTF-8 and UTF-16 decoding after invalid sequences or unpaired surrogates
+in <link doc="reference.xml" id="querystring">querystring</link>,
+<literal>String.fromCharCode()</literal>,
+<literal>String.fromCodePoint()</literal>,
+<literal>JSON.parse()</literal>, and string literals.
+Thanks to Basavaraj S m.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed overlong Unicode code point escapes in the njs parser.
+Thanks to Dean Chen.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed <literal>String.prototype.match()</literal> returning an empty array
+on no match, global match context and empty-match advancement,
+and <literal>RegExp.prototype.source</literal> preservation in the njs engine.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed initialization checks for identifier expression statements
+and <literal>Array.prototype.toString()</literal> forwarding arguments
+to <literal>join()</literal> in the njs engine.
+</para>
+</listitem>
+
+<listitem>
+<para>
+Bugfix:
+fixed zero-length allocations with QuickJS-NG.
+</para>
+</listitem>
+
+</list>
+</para>
+
+</section>
+
 
 <section id="njs1.0.2" name="Changes with njs 1.0.2">
 
