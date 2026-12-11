@@ -185,6 +185,15 @@ Auth-Wait: 3
 </para>
 
 <para>
+Для SMTP аутентификация на бэкенде
+при помощи команды <literal>AUTH</literal> может быть включена
+или выключена путём передачи значения “<literal>yes</literal>” или
+“<literal>no</literal>” в заголовке <header>Auth-SMTP</header>
+ответа (1.31.7), что переопределяет директиву
+<link doc="ngx_mail_proxy_module.xml" id="proxy_smtp_auth"/>.
+</para>
+
+<para>
 Если при проксировании SMTP не требуется аутентификация,
 запрос будет выглядеть так:
 <example>
