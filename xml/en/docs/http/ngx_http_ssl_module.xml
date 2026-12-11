@@ -10,7 +10,7 @@
 <module name="Module ngx_http_ssl_module"
         link="/en/docs/http/ngx_http_ssl_module.html"
         lang="en"
-        rev="80">
+        rev="84">
 
 <section id="summary">
 
@@ -556,7 +556,10 @@ ssl_conf_command Options AntiReplay;
 <appeared-in>1.0.6</appeared-in>
 
 <para>
-Specifies a <value>curve</value> for ECDHE ciphers.
+Specifies a <value>curve</value> for key exchange.
+Besides elliptic curves, the value can contain other groups,
+such as finite field and hybrid groups.
+The value is specified in the format understood by the OpenSSL library.
 </para>
 
 <para>
@@ -583,9 +586,22 @@ the <literal>prime256v1</literal> curve was used by default.
 <para>
 <note>
 When using OpenSSL 1.0.2 or higher,
-this directive sets the list of curves supported by the server.
-Thus, in order for ECDSA certificates to work,
+in order for ECDSA certificates to work in TLS 1.2,
 it is important to include the curves used in the certificates.
+</note>
+</para>
+
+<para>
+<note>
+When using OpenSSL 3.5 or higher,
+curves can be grouped into
+<link url="https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/">tuples</link>.
+To request a curve via TLS 1.3 HelloRetryRequest,
+it is important to specify it in a separate tuple.
+The value with whitespace characters must be enclosed in quotes.
+<example>
+ssl_ecdh_curve "X25519MLKEM768 / X25519:prime256v1";
+</example>
 </note>
 </para>
 
