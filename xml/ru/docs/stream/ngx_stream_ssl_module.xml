@@ -9,7 +9,7 @@
 <module name="Модуль ngx_stream_ssl_module"
         link="/ru/docs/stream/ngx_stream_ssl_module.html"
         lang="ru"
-        rev="53">
+        rev="54">
 
 <section id="summary">
 
@@ -481,6 +481,7 @@ ssl_conf_command Ciphersuites TLS_CHACHA20_POLY1305_SHA256;
 Задаёт кривую для обмена ключами.
 Помимо эллиптических кривых, значение может содержать другие группы,
 например гибридные и на основе конечных полей.
+Значение задаётся в формате, поддерживаемом библиотекой OpenSSL.
 </para>
 
 <para>

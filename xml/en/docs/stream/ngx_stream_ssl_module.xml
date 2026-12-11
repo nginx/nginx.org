@@ -9,7 +9,7 @@
 <module name="Module ngx_stream_ssl_module"
         link="/en/docs/stream/ngx_stream_ssl_module.html"
         lang="en"
-        rev="53">
+        rev="54">
 
 <section id="summary">
 
@@ -479,6 +479,7 @@ Prior to version 1.11.0, builtin parameters were used by default.
 Specifies a <value>curve</value> for key exchange.
 Besides elliptic curves, the value can contain other groups,
 such as finite field and hybrid groups.
+The value is specified in the format understood by the OpenSSL library.
 </para>
 
 <para>
