@@ -10,7 +10,7 @@
 <module name="Module ngx_http_ssl_module"
         link="/en/docs/http/ngx_http_ssl_module.html"
         lang="en"
-        rev="80">
+        rev="81">
 
 <section id="summary">
 
@@ -556,7 +556,9 @@ ssl_conf_command Options AntiReplay;
 <appeared-in>1.0.6</appeared-in>
 
 <para>
-Specifies a <value>curve</value> for ECDHE ciphers.
+Specifies a <value>curve</value> for key exchange.
+Besides elliptic curves, the value can contain other groups,
+such as finite field and hybrid groups.
 </para>
 
 <para>
