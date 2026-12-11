@@ -9,7 +9,7 @@
 <module name="Module ngx_stream_ssl_module"
         link="/en/docs/stream/ngx_stream_ssl_module.html"
         lang="en"
-        rev="55">
+        rev="56">
 
 <section id="summary">
 
@@ -506,8 +506,7 @@ the <literal>prime256v1</literal> curve was used by default.
 <para>
 <note>
 When using OpenSSL 1.0.2 or higher,
-this directive sets the list of curves supported by the server.
-Thus, in order for ECDSA certificates to work,
+in order for ECDSA certificates to work in TLS 1.2,
 it is important to include the curves used in the certificates.
 </note>
 </para>

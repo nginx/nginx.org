@@ -9,7 +9,7 @@
 <module name="Модуль ngx_stream_ssl_module"
         link="/ru/docs/stream/ngx_stream_ssl_module.html"
         lang="ru"
-        rev="55">
+        rev="56">
 
 <section id="summary">
 
@@ -508,9 +508,8 @@ ssl_ecdh_curve prime256v1:secp384r1;
 <para>
 <note>
 При использовании OpenSSL 1.0.2 и выше
-директива задаёт список кривых, поддерживаемых сервером.
-Поэтому для работы ECDSA-сертификатов
-важно, чтобы список включал кривые, используемые в сертификатах.
+для работы ECDSA-сертификатов в TLS 1.2
+важно включать кривые, используемые в сертификатах.
 </note>
 </para>
 
