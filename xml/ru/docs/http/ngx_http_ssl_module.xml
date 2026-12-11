@@ -10,7 +10,7 @@
 <module name="Модуль ngx_http_ssl_module"
         link="/ru/docs/http/ngx_http_ssl_module.html"
         lang="ru"
-        rev="82">
+        rev="83">
 
 <section id="summary">
 
@@ -591,6 +591,20 @@ ssl_ecdh_curve prime256v1:secp384r1;
 директива задаёт список кривых, поддерживаемых сервером.
 Поэтому для работы ECDSA-сертификатов
 важно, чтобы список включал кривые, используемые в сертификатах.
+</note>
+</para>
+
+<para>
+<note>
+При использовании OpenSSL 3.5 и выше
+кривые можно объединять в
+<link url="https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/">кортежи</link>.
+Чтобы запросить кривую с помощью HelloRetryRequest в TLS 1.3,
+важно указать её в отдельном кортеже.
+Значение с пробельными символами необходимо заключать в кавычки.
+<example>
+ssl_ecdh_curve "X25519MLKEM768 / X25519:prime256v1";
+</example>
 </note>
 </para>
 

@@ -9,7 +9,7 @@
 <module name="Module ngx_stream_ssl_module"
         link="/en/docs/stream/ngx_stream_ssl_module.html"
         lang="en"
-        rev="54">
+        rev="55">
 
 <section id="summary">
 
@@ -509,6 +509,20 @@ When using OpenSSL 1.0.2 or higher,
 this directive sets the list of curves supported by the server.
 Thus, in order for ECDSA certificates to work,
 it is important to include the curves used in the certificates.
+</note>
+</para>
+
+<para>
+<note>
+When using OpenSSL 3.5 or higher,
+curves can be grouped into
+<link url="https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/">tuples</link>.
+To request a curve via TLS 1.3 HelloRetryRequest,
+it is important to specify it in a separate tuple.
+The value with whitespace characters must be enclosed in quotes.
+<example>
+ssl_ecdh_curve "X25519MLKEM768 / X25519:prime256v1";
+</example>
 </note>
 </para>
 
