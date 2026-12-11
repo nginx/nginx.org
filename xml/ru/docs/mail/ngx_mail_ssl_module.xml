@@ -10,7 +10,7 @@
 <module name="Модуль ngx_mail_ssl_module"
         link="/ru/docs/mail/ngx_mail_ssl_module.html"
         lang="ru"
-        rev="35">
+        rev="36">
 
 <section id="summary">
 
@@ -366,6 +366,7 @@ ssl_conf_command Ciphersuites TLS_CHACHA20_POLY1305_SHA256;
 Задаёт кривую для обмена ключами.
 Помимо эллиптических кривых, значение может содержать другие группы,
 например гибридные и на основе конечных полей.
+Значение задаётся в формате, поддерживаемом библиотекой OpenSSL.
 </para>
 
 <para>
