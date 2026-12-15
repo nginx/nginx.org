@@ -269,7 +269,7 @@ export default {bar, preread, req_line, header_inject, access};
 
 <para>
 Задаёт произвольные конфигурационные
-<link url="https://www.openssl.org/docs/man1.1.1/man3/SSL_CONF_cmd.html">команды</link>
+<link url="https://docs.openssl.org/1.1.1/man3/SSL_CONF_cmd/">команды</link>
 OpenSSL при установлении HTTPS-соединений
 при помощи <link doc="../njs/reference.xml" id="ngx_fetch">Fetch API</link>.
 <note>

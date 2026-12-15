@@ -796,7 +796,7 @@ The full list can be viewed using the
 
 <para>
 Sets arbitrary OpenSSL configuration
-<link url="https://www.openssl.org/docs/man1.1.1/man3/SSL_CONF_cmd.html">commands</link>
+<link url="https://docs.openssl.org/1.1.1/man3/SSL_CONF_cmd/">commands</link>
 when establishing a connection with the gRPC SSL server.
 <note>
 The directive is supported when using OpenSSL 1.0.2 or higher.
