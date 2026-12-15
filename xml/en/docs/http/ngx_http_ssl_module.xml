@@ -10,7 +10,7 @@
 <module name="Module ngx_http_ssl_module"
         link="/en/docs/http/ngx_http_ssl_module.html"
         lang="en"
-        rev="80">
+        rev="81">
 
 <section id="summary">
 
@@ -1283,6 +1283,34 @@ this is intended for the use in the
 The variable is deprecated,
 the <var>$ssl_client_escaped_cert</var> variable should be used instead.
 </note>
+</tag-desc>
+
+<tag-name id="var_ssl_client_der_base64_cert"><var>$ssl_client_der_base64_cert</var></tag-name>
+<tag-desc>
+returns the client certificate in the DER format, base64-encoded,
+for an established SSL connection (x.y.z).
+For example, the variable can be used to pass the client certificate
+in the <header>Client-Cert</header> header field as defined by
+<link url="https://datatracker.ietf.org/doc/html/rfc9440">RFC 9440</link>:
+<example>
+map $ssl_client_der_base64_cert $client_cert {
+    ""       "";
+    default  ":$ssl_client_der_base64_cert:";
+}
+
+server {
+    ...
+    location / {
+        proxy_set_header Client-Cert       $client_cert;
+        proxy_set_header Client-Cert-Chain "";
+        proxy_pass       http://backend;
+    }
+}
+</example>
+The <link doc="ngx_http_map_module.xml" id="map"/> ensures that
+the header field is not passed if no client certificate was presented,
+and removing the <header>Client-Cert-Chain</header> header field ensures that
+such a field sent by the client is not passed either;
 </tag-desc>
 
 <tag-name id="var_ssl_client_fingerprint"><var>$ssl_client_fingerprint</var></tag-name>
