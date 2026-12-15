@@ -1683,7 +1683,7 @@ uwsgi_ssl_certificate_cache max=1000 inactive=20s valid=1m;
 
 <para>
 Задаёт произвольные конфигурационные
-<link url="https://www.openssl.org/docs/man1.1.1/man3/SSL_CONF_cmd.html">команды</link>
+<link url="https://docs.openssl.org/1.1.1/man3/SSL_CONF_cmd/">команды</link>
 OpenSSL
 при установлении соединения с suwsgi-сервером.
 <note>
