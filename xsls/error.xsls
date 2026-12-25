@@ -32,7 +32,7 @@ X:include href = "content.xslt";
 X:template = "/error" {
     <html><head><title> !{@name} </title>
 
-    !style (lang="@lang")
+    !style ()
 
     </head>
 

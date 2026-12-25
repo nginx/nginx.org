@@ -5,7 +5,7 @@
 
 X:stylesheet {
 
-X:template style (lang) {
+X:template style {
 
     <meta name="viewport" content="width=device-width,initial-scale=1"></meta>
 
@@ -17,7 +17,7 @@ X:template style (lang) {
       X:if "substring-after($DIRNAME, '/') or $LINK = '404.html'" {
           !{ concat($ROOT, '/') }
       }
-      !{ concat('css/style_', $lang, '.css') }
+      X:text{css/style.css}
     }
     !!;
     </link>
