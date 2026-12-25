@@ -161,6 +161,7 @@ REFS =									\
 TOP =									\
 		download						\
 		security_advisories					\
+		security_threat_model					\
 		pgp_keys						\
 		books							\
 		community						\
