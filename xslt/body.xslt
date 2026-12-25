@@ -19,6 +19,7 @@
     <body>
 
     <div id="banner">
+        <xsl:if test="$lang = 'he'"> <xsl:attribute name="class"> <xsl:text>ltr</xsl:text> </xsl:attribute> </xsl:if>
         <div id="banner-content">
         <xsl:apply-templates select="document(concat($XML, '/banner.xml'))"/>
         </div>

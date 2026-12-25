@@ -46,7 +46,7 @@ X:template = "/article | /module" {
 
     <title> !{@name} </title>
 
-    !style (lang="@lang")
+    !style ()
 
     </head>
 

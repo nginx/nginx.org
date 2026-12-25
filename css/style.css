@@ -482,3 +482,26 @@ sup {
     .dropdown-content a:hover {background-color: #242424;}
     .dropdown:hover .dropbtn {background-color: #202020;}
 }
+
+/* Right-to-left pages */
+[dir="rtl"] pre {
+    text-align: left;
+    direction: ltr;
+}
+
+[dir="rtl"] code {
+    direction: ltr;
+    unicode-bidi: embed;
+}
+
+.ltr {
+    direction: ltr;
+    unicode-bidi: embed;
+}
+
+/* Chinese pages */
+:lang(zh) p,
+:lang(zh) dd,
+:lang(zh) blockquote.note {
+    text-align: left;
+}

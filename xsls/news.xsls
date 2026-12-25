@@ -38,7 +38,7 @@ X:template = "/news" {
 
     <title> !{@name} X:if "$YEAR" { X:text{: } !{$YEAR} } </title>
 
-    !style (lang="@lang")
+    !style ()
 
     </head>
 
