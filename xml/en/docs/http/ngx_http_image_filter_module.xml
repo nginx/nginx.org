@@ -10,7 +10,7 @@
 <module name="Module ngx_http_image_filter_module"
         link="/en/docs/http/ngx_http_image_filter_module.html"
         lang="en"
-        rev="4">
+        rev="5">
 
 <section id="summary">
 
@@ -32,6 +32,14 @@ It is recommended to use the latest available version of the library.
 The WebP format support appeared in version 1.11.6.
 To transform images in this format,
 the <literal>libgd</literal> library must be compiled with the WebP support.
+</note>
+<note>
+The module is intended for images from trusted sources.
+Memory needed to decode an image depends on its dimensions
+and can be much larger than the size of the response.
+If image dimensions are not known in advance,
+it is recommended to limit them with the
+<link id="image_filter_max_pixels"/> directive.
 </note>
 </para>
 
@@ -200,6 +208,26 @@ Acceptable values are in the range from 1 to 100.
 Lesser values usually imply both lower image quality and less data to transfer.
 The maximum recommended value is 95.
 Parameter value can contain variables.
+</para>
+
+</directive>
+
+
+<directive name="image_filter_max_pixels">
+<syntax><value>number</value></syntax>
+<default>0</default>
+<context>http</context>
+<context>server</context>
+<context>location</context>
+<appeared-in>1.31.12</appeared-in>
+
+<para>
+Sets the maximum <value>number</value> of pixels,
+width multiplied by height, in an image to be transformed.
+If the number is exceeded, or the image dimensions cannot be determined,
+the image is not decoded and the server returns error
+<http-status code="415" text="Unsupported Media Type"/>.
+The zero value disables the limit.
 </para>
 
 </directive>
