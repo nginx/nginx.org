@@ -133,11 +133,16 @@
         <xsl:if test="@class">
             <xsl:attribute name="class"> <xsl:value-of select="@class"/> </xsl:attribute>
         </xsl:if>
+        <xsl:if test="tr/th and not(@class)">
+            <xsl:attribute name="class"> <xsl:text>data</xsl:text> </xsl:attribute>
+        </xsl:if>
         <xsl:apply-templates/>
         </table>
     </xsl:template>
 
     <xsl:template match="tr"> <tr> <xsl:apply-templates/> </tr> </xsl:template>
+    <xsl:template match="th[@width]"> <th width="{@width}"> <xsl:apply-templates/> </th> </xsl:template>
+    <xsl:template match="th"> <th> <xsl:apply-templates/> </th> </xsl:template>
     <xsl:template match="td[@width]"> <td width="{@width}"> <xsl:apply-templates/> </td> </xsl:template>
     <xsl:template match="td"> <td> <xsl:apply-templates/> </td> </xsl:template>
 
