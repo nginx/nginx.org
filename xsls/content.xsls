@@ -132,11 +132,16 @@ X:stylesheet {
         X:if "@class" {
             X:attribute "class" { !{@class} }
         }
+        X:if "tr/th and not(@class)" {
+            X:attribute "class" { X:text {data} }
+        }
         !!;
         </table>
     }
 
     X:template = "tr" { <tr> !!; </tr> }
+    X:template = "th[@width]" { <th width="{@width}"> !!; </th> }
+    X:template = "th" { <th> !!; </th> }
     X:template = "td[@width]" { <td width="{@width}"> !!; </td> }
     X:template = "td" { <td> !!; </td> }
 

@@ -120,6 +120,31 @@ table.donors li {
     text-align: left;
 }
 
+table.data {
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 0.75em 0 1em 0;
+}
+
+table.data th,
+table.data td {
+    vertical-align: top;
+    text-align: left;
+    padding: 0.45em 0.6em;
+    border-bottom: 1px solid #DDD;
+    overflow-wrap: break-word;
+}
+
+table.data th {
+    border-bottom: 2px solid #BBB;
+}
+
+table.data code {
+    font-size: 0.9em;
+    padding: 1px 4px;
+    overflow-x: visible;
+}
+
 /* News Archive button */
 .dropbtn {
     background-color: #808080;
@@ -421,6 +446,12 @@ sup {
     code {
         white-space: pre-line;
     }
+
+    table.data {
+        display: block;
+        overflow-x: auto;
+        table-layout: auto;
+    }
 }
 
 @media screen and (min-width:750px){
@@ -454,6 +485,12 @@ sup {
     #footer {
         color: #bbb;
         border-top-color: #203c5e;
+    }
+    table.data td {
+        border-bottom-color: #203c5e;
+    }
+    table.data th {
+        border-bottom-color: #35557a;
     }
     blockquote pre {
         color: #ddd!important;
