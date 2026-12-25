@@ -88,7 +88,11 @@
            class        CDATA #IMPLIED
            border       CDATA #IMPLIED
 >
-<!ELEMENT  tr           (td+) >
+<!ELEMENT  tr           (th+ | td+) >
+<!ELEMENT  th           (#PCDATA | br | literal | b | i | link | list)* >
+<!ATTLIST  th
+           width        CDATA #IMPLIED
+>
 <!ELEMENT  td           (#PCDATA | br | literal | b | i | link | list)* >
 <!ATTLIST  td
            width        CDATA #IMPLIED
