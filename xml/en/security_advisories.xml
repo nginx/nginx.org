@@ -8,7 +8,7 @@
 <article name="nginx security advisories"
          link="/en/security_advisories.html"
          lang="en"
-         rev="1">
+         rev="2">
 
 <section>
 
@@ -16,6 +16,11 @@
 All nginx security issues should be reported
 via one of the methods listed
 <link url="https://github.com/nginx/nginx/blob/master/SECURITY.md">here</link>.
+</para>
+
+<para>
+Reported issues are evaluated against the
+<link doc="security_threat_model.xml">nginx threat model</link>.
 </para>
 
 <para>
