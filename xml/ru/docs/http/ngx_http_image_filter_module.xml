@@ -10,7 +10,7 @@
 <module name="Модуль ngx_http_image_filter_module"
         link="/ru/docs/http/ngx_http_image_filter_module.html"
         lang="ru"
-        rev="4">
+        rev="5">
 
 <section id="summary">
 
@@ -32,6 +32,14 @@
 Поддержка формата WebP появилась в версии 1.11.6.
 Для преобразования изображений в данном формате
 библиотека <literal>libgd</literal> должна быть собрана с поддержкой WebP.
+</note>
+<note>
+Модуль предназначен для изображений из доверенных источников.
+Объём памяти, необходимый для декодирования изображения,
+зависит от его размеров и может быть намного больше размера ответа.
+Если размеры изображений заранее неизвестны,
+рекомендуется ограничить их директивой
+<link id="image_filter_max_pixels"/>.
 </note>
 </para>
 
@@ -204,6 +212,27 @@ location = /empty {
 и меньший объём передаваемых данных.
 Максимальное рекомендуемое значение — 95.
 В значении параметра допустимо использование переменных.
+</para>
+
+</directive>
+
+
+<directive name="image_filter_max_pixels">
+<syntax><value>число</value></syntax>
+<default>0</default>
+<context>http</context>
+<context>server</context>
+<context>location</context>
+<appeared-in>1.31.12</appeared-in>
+
+<para>
+Задаёт максимальное <value>число</value> пикселов,
+ширину, умноженную на высоту, в преобразуемом изображении.
+При превышении этого числа,
+а также если размеры изображения определить не удалось,
+изображение не декодируется и сервер вернёт ошибку
+<http-status code="415" text="Unsupported Media Type"/>.
+Значение 0 отключает ограничение.
 </para>
 
 </directive>
