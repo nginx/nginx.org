@@ -1,0 +1,520 @@
+<!--
+  Copyright (C) Nginx, Inc.
+  -->
+
+<!DOCTYPE article SYSTEM "../../dtd/article.dtd">
+
+<article name="nginx threat model"
+         link="/en/security_threat_model.html"
+         lang="en"
+         rev="1">
+
+<section>
+
+<para>
+<i>Last updated: 2026-12-24</i>
+</para>
+
+</section>
+
+
+<section id="terms" name="Terms">
+
+<list type="bullet">
+
+<listitem>
+<b>Trusted input</b>:
+input nginx is not expected to treat as potentially malicious.
+</listitem>
+
+<listitem>
+<b>Untrusted input</b>:
+input nginx is expected to treat as potentially malicious.
+</listitem>
+
+<listitem>
+<b>Loaded code</b>:
+code deployed by the operator for execution in nginx,
+such as a native module from outside the nginx repository
+(statically linked or dynamically loaded),
+a JavaScript or Lua script, or a WebAssembly module.
+</listitem>
+
+<listitem>
+<b>Configuration inputs</b>:
+<literal>nginx.conf</literal>, included configuration,
+certificates and keys, and operator-provided data files read by modules
+as part of configuration at startup or reload, such as GeoIP databases.
+</listitem>
+
+</list>
+
+</section>
+
+
+<section id="scope" name="Scope">
+
+<para>
+This model covers the code in the nginx repository as built for
+production use of a supported version, whether or not a module is enabled
+in a particular package.
+</para>
+
+<para>
+Not covered:
+
+<list type="bullet">
+
+<listitem>
+Windows builds.
+</listitem>
+
+<listitem>
+Modules documented as experimental.
+</listitem>
+
+<listitem>
+<link id="input_sources">Upstream responses</link> resulting only in
+availability impact.
+</listitem>
+
+<listitem>
+Documented behavior and stated limitations.
+</listitem>
+
+<listitem>
+Undocumented directives, and directive values outside the documented
+range.
+</listitem>
+
+<listitem>
+Contrived or synthetic configurations not representative of production
+deployments.
+</listitem>
+
+<listitem>
+Configurations that
+<link id="misconfigurations">cross a trust boundary</link>.
+</listitem>
+
+<listitem>
+Bugs in <link id="loaded_code">loaded code</link> or third-party
+libraries.
+Incorrect use of these libraries by nginx is covered.
+</listitem>
+
+</list>
+</para>
+
+<para>
+Requiring a particular configuration does not, by itself, exclude an
+issue from this model.
+</para>
+
+</section>
+
+
+<section id="input_sources" name="Input sources">
+
+<table>
+
+<tr>
+<th width="75%">Input source</th>
+<th width="25%">Trust</th>
+</tr>
+
+<tr>
+<td>Client traffic (HTTP, stream, mail)</td>
+<td>Untrusted input</td>
+</tr>
+
+<tr>
+<td>Upstream responses (proxied backends: HTTP, FastCGI, gRPC, uwsgi,
+SCGI, memcached, stream, mail)</td>
+<td>Untrusted input</td>
+</tr>
+
+<tr>
+<td>Responses from external services (DNS resolvers, OCSP responders,
+mail <literal>auth_http</literal>)</td>
+<td>Untrusted input</td>
+</tr>
+
+<tr>
+<td>Content files</td>
+<td>Untrusted input</td>
+</tr>
+
+<tr>
+<td>Configuration inputs, loaded code</td>
+<td>Trusted</td>
+</tr>
+
+<tr>
+<td>Local file system (permissions, layout, symlinks)</td>
+<td>Trusted</td>
+</tr>
+
+</table>
+
+<para>
+Untrusted input from a configured source can carry
+<link id="control_inputs">control inputs</link>,
+which are trusted only for their documented actions.
+</para>
+
+</section>
+
+
+<section id="control_inputs" name="Control inputs">
+
+<para>
+When configured to use a client-side proxy, upstream, external service,
+or content feature, nginx acts on documented control inputs from that
+source.
+Taking those documented actions is expected behavior.
+</para>
+
+<para>
+The table below lists common examples and is not exhaustive; the
+documentation of each module and directive defines the exact control
+inputs and when they are enabled.
+</para>
+
+<table>
+
+<tr>
+<th width="18%">Source / feature</th>
+<th width="28%">Examples of control inputs</th>
+<th width="30%">Action taken by nginx</th>
+<th width="24%">Enabled by</th>
+</tr>
+
+<tr>
+<td>Client-side proxies</td>
+<td><literal>PROXY</literal> protocol header,
+<literal>X-Real-IP</literal>, <literal>X-Forwarded-For</literal>,
+<literal>real_ip_header</literal></td>
+<td>Populating <literal>$proxy_protocol_*</literal> variables;
+replacing client address/port for access control, variables, and
+logging</td>
+<td>Opt-in (<literal>listen ... proxy_protocol</literal>,
+<literal>set_real_ip_from</literal>,
+<literal>geo</literal>/<literal>geoip_proxy</literal>)</td>
+</tr>
+
+<tr>
+<td>HTTP upstreams (routing &amp; delivery)</td>
+<td><literal>X-Accel-Redirect</literal>,
+<literal>X-Accel-Buffering</literal>,
+<literal>X-Accel-Limit-Rate</literal>,
+<literal>X-Accel-Charset</literal>,
+<literal>Priority</literal>,
+<literal>101 Switching Protocols</literal></td>
+<td>Internal redirects (including <literal>internal</literal> locations),
+buffering/rate/charset, HTTP/2 stream priority, tunnel on client
+<literal>Upgrade</literal></td>
+<td>On by default (<literal>X-Accel-*</literal>: disable with
+<literal>*_ignore_headers</literal>; <literal>101</literal>: when
+client sends <literal>Upgrade</literal>)</td>
+</tr>
+
+<tr>
+<td>HTTP upstreams (caching &amp; failover)</td>
+<td><literal>X-Accel-Expires</literal>,
+<literal>Cache-Control</literal>, <literal>Expires</literal>,
+<literal>Set-Cookie</literal>, <literal>Vary</literal>,
+<literal>304</literal>; status codes;
+<literal>sticky learn</literal> session IDs</td>
+<td>Cache policy and revalidation; <literal>error_page</literal>,
+retries, and <literal>max_fails</literal>; session-to-server binding</td>
+<td>Opt-in (<literal>*_cache</literal>,
+<literal>*_intercept_errors</literal>,
+<literal>*_next_upstream</literal>, <literal>sticky learn</literal>;
+cache headers on once <literal>*_cache</literal> is enabled, disable
+with <literal>*_ignore_headers</literal>)</td>
+</tr>
+
+<tr>
+<td>SSI (upstreams &amp; content files)</td>
+<td>SSI commands in response bodies
+(<literal>&lt;!--#...--&gt;</literal>)</td>
+<td>Variable output/assignment; subrequests to any location, including
+<literal>internal</literal> locations, without access-phase checks</td>
+<td>Opt-in (<literal>ssi on</literal>)</td>
+</tr>
+
+<tr>
+<td>HTTP auth subrequests</td>
+<td>Subrequest status, <literal>WWW-Authenticate</literal>, headers used
+by <literal>auth_request_set</literal></td>
+<td>Access decision (<literal>2xx</literal> allows,
+<literal>401</literal>/<literal>403</literal> denies), challenge header,
+variable assignment</td>
+<td>Opt-in (<literal>auth_request</literal>)</td>
+</tr>
+
+<tr>
+<td>Mail proxy (<literal>auth_http</literal> &amp; backends)</td>
+<td><literal>Auth-Status</literal>, <literal>Auth-Server</literal>,
+<literal>Auth-Port</literal>, <literal>Auth-User</literal>,
+<literal>Auth-Pass</literal>, <literal>Auth-Wait</literal>,
+<literal>Auth-Error-Code</literal>; backend login replies</td>
+<td>Authentication decision, backend address/credentials, retry delay,
+error reply, transition to raw proxying</td>
+<td>Active when mail proxy is configured</td>
+</tr>
+
+<tr>
+<td>DNS</td>
+<td><literal>A</literal>, <literal>AAAA</literal>,
+<literal>CNAME</literal>, <literal>SRV</literal>,
+<literal>PTR</literal> records</td>
+<td>Upstream addresses/ports; SMTP client hostname</td>
+<td>Opt-in (<literal>resolver</literal>)</td>
+</tr>
+
+<tr>
+<td>OCSP responders</td>
+<td>OCSP responses</td>
+<td>Client certificate revocation status; stapled responses</td>
+<td>Opt-in (<literal>ssl_ocsp</literal>,
+<literal>ssl_stapling</literal>)</td>
+</tr>
+
+</table>
+
+</section>
+
+
+<section id="security_impact" name="Security impact">
+
+<para>
+Confidentiality and integrity have the highest priority.
+The following consequences constitute a security impact:
+
+<list type="bullet">
+
+<listitem>
+Access, disclosure, or modification of data contrary to the security
+policy the operator configured.
+</listitem>
+
+<listitem>
+Memory corruption (such as out-of-bounds write, use-after-free, or
+double free); a crash caused by memory corruption is not assessed as
+availability-only.
+</listitem>
+
+<listitem>
+Out-of-bounds read or use of uninitialized memory that discloses
+process memory.
+</listitem>
+
+</list>
+</para>
+
+<para>
+Errors without memory corruption or disclosure (such as NULL pointer
+dereferences, division by zero, stack exhaustion, or out-of-bounds reads
+that disclose nothing) are assessed as availability issues.
+</para>
+
+<para>
+An availability issue constitutes a security impact when it arises from
+input the component is designed to handle and either:
+
+<list type="bullet">
+
+<listitem>
+terminates a worker; or
+</listitem>
+
+<listitem>
+causes highly asymmetric, extreme resource consumption that
+substantially impairs service to other traffic and cannot practically
+be bounded by existing controls, such as timeouts, rate limits, or
+buffer sizes, while preserving the intended use of the feature.
+</listitem>
+
+</list>
+</para>
+
+<para>
+Distinguish demonstrated consequences from potential consequences.
+A complete exploit is not required, but the claimed impact must be
+supported by evidence.
+What a report names only as possible is not a claim: the report is
+assessed on what it shows.
+</para>
+
+</section>
+
+
+<section id="what_qualifies" name="What qualifies as a vulnerability">
+
+<para>
+A bug in nginx qualifies as a vulnerability under this model when all of
+the following apply:
+
+<list type="bullet">
+
+<listitem>
+it is within the <link id="scope">scope</link> of this model;
+</listitem>
+
+<listitem>
+it is triggered by <link id="input_sources">untrusted input</link>; and
+</listitem>
+
+<listitem>
+it produces a <link id="security_impact">security impact</link> defined
+above.
+</listitem>
+
+</list>
+</para>
+
+<para>
+This model establishes general criteria and cannot anticipate every
+scenario.
+The nginx maintainers evaluate all relevant factors in context
+and make the final determination.
+</para>
+
+<para>
+Historical CVEs or security advisories issued before this threat model
+was established do not override these criteria going forward.
+</para>
+
+</section>
+
+
+<section id="not_vulnerabilities" name="Issues not considered vulnerabilities">
+
+<table>
+
+<tr>
+<th width="30%">Issue / Category</th>
+<th width="70%">Description &amp; Rationale</th>
+</tr>
+
+<tr>
+<td>Version disclosure</td>
+<td>Exposing the nginx version in the <literal>Server</literal> header,
+default error pages, or TLS/HTTP Fingerprinting
+(<literal>server_tokens</literal> is provided for hardening, not as a
+security boundary).</td>
+</tr>
+
+<tr>
+<td>Unescaped client data in logs</td>
+<td>Writing raw or control bytes from client requests to
+<literal>error.log</literal> (or unescaped fields in
+<literal>access.log</literal>).
+Log files are not considered a trusted terminal or HTML rendering
+context; log viewers and ingestion pipelines are responsible for
+sanitizing output.</td>
+</tr>
+
+<tr>
+<td>Protocol-inherent timing and size side channels</td>
+<td>Observable differences in response timing or packet/frame sizes
+inherent to the underlying protocols (e.g., TLS record lengths, HTTP/2
+or HTTP/3 framing, compression sizes, or standard upstream response
+times).</td>
+</tr>
+
+</table>
+
+</section>
+
+
+<section id="misconfigurations" name="Misconfigurations">
+
+<para>
+A valid configuration may behave as specified yet make unintended results
+more likely.
+nginx cannot generally infer whether a combination of variables and
+directives suits the operator's intended file, upstream, or route.
+Two common cases:
+
+<list type="bullet">
+
+<listitem>
+<b>Suboptimal configurations.</b>
+<literal>proxy_cache_key "$uri";</literal> can map different tenants to
+one cache entry if the backend returns cacheable, tenant-specific
+responses.
+Such cases can warrant hardening without by themselves establishing a
+vulnerability in nginx.
+</listitem>
+
+<listitem>
+<b>Crossing a trust boundary.</b>
+Passing unvalidated untrusted input directly into a directive whose
+parameter represents a trusted configuration input or an operator-chosen
+resource:
+<literal>proxy_pass $http_foo;</literal> hands upstream selection to the
+client, and <literal>root /var/www/$http_host;</literal> hands
+filesystem path selection to the client.
+The resulting issues, whether unintended access or failures in
+components designed for trusted inputs, are configuration errors, not
+vulnerabilities in nginx.
+</listitem>
+
+</list>
+</para>
+
+</section>
+
+
+<section id="loaded_code" name="Loaded code">
+
+<para>
+Loaded code runs with the privileges of the nginx process and is not a
+sandbox boundary, and nginx's internal interfaces are not a trust
+boundary for modules.
+An issue that can be reproduced only with loaded code is not a
+vulnerability in nginx, though it may warrant hardening.
+</para>
+
+</section>
+
+
+<section id="operator_responsibilities" name="Operator responsibilities">
+
+<para>
+The operator is responsible for:
+
+<list type="bullet">
+
+<listitem>
+protecting configuration inputs, loaded code, and the deployment process;
+</listitem>
+
+<listitem>
+setting timeouts, rate limits, and buffer sizes for the deployment;
+</listitem>
+
+<listitem>
+restricting access to debug logs and core files, which may contain
+sensitive data;
+</listitem>
+
+<listitem>
+choosing which upstream servers, auth services, and address sources to
+trust;
+</listitem>
+
+<listitem>
+ensuring the configuration exposes only intended files, upstreams,
+and data.
+</listitem>
+
+</list>
+</para>
+
+</section>
+
+</article>
