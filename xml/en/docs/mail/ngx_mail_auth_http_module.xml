@@ -187,6 +187,14 @@ then the SMTP client will receive an error
 </para>
 
 <para>
+For the SMTP, authentication on the backend
+using the <literal>AUTH</literal> command can be enabled or disabled
+by passing “<literal>yes</literal>” or “<literal>no</literal>” in the
+<header>Auth-SMTP</header> response header (1.31.7), overriding the
+<link doc="ngx_mail_proxy_module.xml" id="proxy_smtp_auth"/> directive.
+</para>
+
+<para>
 If proxying SMTP does not require authentication,
 the request will look as follows:
 <example>
