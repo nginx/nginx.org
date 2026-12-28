@@ -8,7 +8,7 @@
 <article name="Имена сервера"
          link="/ru/docs/http/server_names.html"
          lang="ru"
-         rev="7"
+         rev="8"
          author="Игорь Сысоев"
          editor="Brian Mercer">
 
@@ -388,6 +388,17 @@ server {
 задействуются перед чтением строки запроса,
 таким образом они используют конфигурацию сервера по умолчанию или
 конфигурацию сервера, выбранного через SNI;
+</listitem>
+
+<listitem>
+в случае использования директив
+<link doc="ngx_http_core_module.xml" id="keepalive_requests"/>,
+<link doc="ngx_http_core_module.xml" id="keepalive_time"/>
+и
+<link doc="ngx_http_core_module.xml" id="keepalive_timeout"/>
+в соединениях HTTP/2 и HTTP/3
+применяется конфигурация сервера по умолчанию или
+конфигурация сервера, выбранного через SNI;
 </listitem>
 
 <listitem>

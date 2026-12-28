@@ -10,7 +10,7 @@
 <module name="Модуль ngx_http_core_module"
         link="/ru/docs/http/ngx_http_core_module.html"
         lang="ru"
-        rev="121">
+        rev="122">
 
 <section id="directives" name="Директивы">
 
@@ -1096,6 +1096,14 @@ location = /404.html {
 </para>
 
 <para>
+Для соединений HTTP/2 и HTTP/3
+используется значение, указанное на уровне <link id="server"/>.
+Подробнее см. в разделе
+“<link doc="server_names.xml" id="virtual_server_selection">Выбор
+виртуального сервера</link>”.
+</para>
+
+<para>
 Периодическое закрытие соединений необходимо для освобождения
 памяти, выделенной под конкретные соединения.
 Поэтому использование слишком большого максимального числа запросов
@@ -1126,6 +1134,14 @@ location = /404.html {
 после обработки очередного запроса.
 </para>
 
+<para>
+Для соединений HTTP/2 и HTTP/3
+используется значение, указанное на уровне <link id="server"/>.
+Подробнее см. в разделе
+“<link doc="server_names.xml" id="virtual_server_selection">Выбор
+виртуального сервера</link>”.
+</para>
+
 </directive>
 
 
@@ -1146,6 +1162,16 @@ location = /404.html {
 <header>Keep-Alive: timeout=<value>время</value></header>
 заголовка ответа.
 Два параметра могут отличаться друг от друга.
+</para>
+
+<para>
+Для соединений HTTP/2 и HTTP/3
+используется значение, указанное на уровне <link id="server"/>.
+Подробнее см. в разделе
+“<link doc="server_names.xml" id="virtual_server_selection">Выбор
+виртуального сервера</link>”.
+В HTTP/3 директива также задаёт таймаут простоя QUIC-соединения,
+при этом используется значение из сервера по умолчанию.
 </para>
 
 <para>

@@ -8,7 +8,7 @@
 <article name="Server names"
          link="/en/docs/http/server_names.html"
          lang="en"
-         rev="7"
+         rev="8"
          author="Igor Sysoev"
          editor="Brian Mercer">
 
@@ -387,6 +387,17 @@ and
 are involved before reading the request line,
 thus, such directives use a default server configuration or
 the server configuration chosen by SNI;
+</listitem>
+
+<listitem>
+in case of the
+<link doc="ngx_http_core_module.xml" id="keepalive_requests"/>,
+<link doc="ngx_http_core_module.xml" id="keepalive_time"/>,
+and
+<link doc="ngx_http_core_module.xml" id="keepalive_timeout"/> directives
+used in HTTP/2 and HTTP/3 connections,
+a default server configuration or
+the server configuration chosen by SNI is used;
 </listitem>
 
 <listitem>
