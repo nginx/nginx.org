@@ -9,7 +9,7 @@
 <module name="Module ngx_http_v3_module"
         link="/en/docs/http/ngx_http_v3_module.html"
         lang="en"
-        rev="4">
+        rev="5">
 
 <section id="summary">
 
@@ -140,6 +140,12 @@ Sets the maximum number of concurrent HTTP/3 request streams
 in a connection.
 </para>
 
+<para>
+If the directive is specified on the
+<link doc="ngx_http_core_module.xml" id="server"/> level,
+the value from the default server is used.
+</para>
+
 </directive>
 
 
@@ -152,6 +158,12 @@ in a connection.
 <para>
 Sets the size of the buffer used for reading and writing of the
 QUIC streams.
+</para>
+
+<para>
+If the directive is specified on the
+<link doc="ngx_http_core_module.xml" id="server"/> level,
+the value from the default server is used.
 </para>
 
 </directive>
@@ -168,6 +180,12 @@ Sets the
 QUIC <literal>active_connection_id_limit</literal> transport parameter value.
 This is the maximum number of client connection IDs
 which can be stored on the server.
+</para>
+
+<para>
+If the directive is specified on the
+<link doc="ngx_http_core_module.xml" id="server"/> level,
+the value from the default server is used.
 </para>
 
 </directive>
@@ -224,6 +242,12 @@ featuring <literal>UDP_SEGMENT</literal>.
 </note>
 </para>
 
+<para>
+If the directive is specified on the
+<link doc="ngx_http_core_module.xml" id="server"/> level,
+the value from the default server is used.
+</para>
+
 </directive>
 
 
@@ -238,6 +262,12 @@ Sets a <value>file</value> with the secret key used to encrypt
 stateless reset and address validation tokens.
 By default, a random key is generated on each reload.
 Tokens generated with old keys are not accepted.
+</para>
+
+<para>
+If the directive is specified on the
+<link doc="ngx_http_core_module.xml" id="server"/> level,
+the value from the default server is used.
 </para>
 
 </directive>
@@ -257,6 +287,12 @@ This includes sending a new token in a <literal>Retry</literal> packet
 or a <literal>NEW_TOKEN</literal> frame
 and
 validating a token received in the <literal>Initial</literal> packet.
+</para>
+
+<para>
+If the directive is specified on the
+<link doc="ngx_http_core_module.xml" id="server"/> level,
+the value from the default server is used.
 </para>
 
 </directive>
