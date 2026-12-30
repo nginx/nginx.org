@@ -10,7 +10,7 @@
 <module name="Module ngx_http_core_module"
         link="/en/docs/http/ngx_http_core_module.html"
         lang="en"
-        rev="121">
+        rev="122">
 
 <section id="directives" name="Directives">
 
@@ -1101,6 +1101,14 @@ After the maximum number of requests are made, the connection is closed.
 </para>
 
 <para>
+For HTTP/2 and HTTP/3 connections,
+the value specified on the <link id="server"/> level is used.
+Details are provided in the
+“<link doc="server_names.xml" id="virtual_server_selection">Virtual
+server selection</link>” section.
+</para>
+
+<para>
 Closing connections periodically is necessary to free
 per-connection memory allocations.
 Therefore, using too high maximum number of requests
@@ -1131,6 +1139,14 @@ After this time is reached, the connection is closed
 following the subsequent request processing.
 </para>
 
+<para>
+For HTTP/2 and HTTP/3 connections,
+the value specified on the <link id="server"/> level is used.
+Details are provided in the
+“<link doc="server_names.xml" id="virtual_server_selection">Virtual
+server selection</link>” section.
+</para>
+
 </directive>
 
 
@@ -1151,6 +1167,16 @@ The optional second parameter sets a value in the
 <header>Keep-Alive: timeout=<value>time</value></header>
 response header field.
 Two parameters may differ.
+</para>
+
+<para>
+For HTTP/2 and HTTP/3 connections,
+the value specified on the <link id="server"/> level is used.
+Details are provided in the
+“<link doc="server_names.xml" id="virtual_server_selection">Virtual
+server selection</link>” section.
+In HTTP/3, the directive also sets the QUIC connection idle timeout,
+using the value from the default server.
 </para>
 
 <para>

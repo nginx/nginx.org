@@ -9,7 +9,7 @@
 <module name="Модуль ngx_http_v3_module"
         link="/ru/docs/http/ngx_http_v3_module.html"
         lang="ru"
-        rev="4">
+        rev="5">
 
 <section id="summary">
 
@@ -137,6 +137,12 @@ http {
 в соединении.
 </para>
 
+<para>
+Если директива указана на уровне
+<link doc="ngx_http_core_module.xml" id="server"/>,
+то используется значение из сервера по умолчанию.
+</para>
+
 </directive>
 
 
@@ -149,6 +155,12 @@ http {
 <para>
 Задаёт размер буфера, используемого для чтения и записи
 QUIC-потоков.
+</para>
+
+<para>
+Если директива указана на уровне
+<link doc="ngx_http_core_module.xml" id="server"/>,
+то используется значение из сервера по умолчанию.
 </para>
 
 </directive>
@@ -165,6 +177,12 @@ QUIC-потоков.
 значение транспортного параметра QUIC <literal>active_connection_id_limit</literal>.
 Это максимальное значение ID соединений,
 возможное для хранения на сервере.
+</para>
+
+<para>
+Если директива указана на уровне
+<link doc="ngx_http_core_module.xml" id="server"/>,
+то используется значение из сервера по умолчанию.
 </para>
 
 </directive>
@@ -221,6 +239,12 @@ QUIC-потоков.
 </note>
 </para>
 
+<para>
+Если директива указана на уровне
+<link doc="ngx_http_core_module.xml" id="server"/>,
+то используется значение из сервера по умолчанию.
+</para>
+
 </directive>
 
 
@@ -235,6 +259,12 @@ QUIC-потоков.
 stateless reset и address validation токенов.
 По умолчанию создаётся случайный ключ при каждой перезагрузке.
 Токены, созданные при помощи старых ключей, не принимаются.
+</para>
+
+<para>
+Если директива указана на уровне
+<link doc="ngx_http_core_module.xml" id="server"/>,
+то используется значение из сервера по умолчанию.
 </para>
 
 </directive>
@@ -254,6 +284,12 @@ Address Validation</link>,
 или <literal>NEW_TOKEN</literal> frame
 и
 валидацию токена, полученного в <literal>Initial</literal>-пакете.
+</para>
+
+<para>
+Если директива указана на уровне
+<link doc="ngx_http_core_module.xml" id="server"/>,
+то используется значение из сервера по умолчанию.
 </para>
 
 </directive>
